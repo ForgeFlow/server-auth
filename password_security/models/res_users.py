@@ -174,11 +174,11 @@ class ResUsers(models.Model):
         for user in self:
             password_history = user.company_id.password_history
             if not password_history:  # disabled
-                recent_passes = self.env["res.users.pass.history"]
+                recent_passes = self.sudo().env["res.users.pass.history"]
             elif password_history < 0:  # unlimited
-                recent_passes = user.password_history_ids
+                recent_passes = user.sudo().password_history_ids
             else:
-                recent_passes = user.password_history_ids[:password_history]
+                recent_passes = user.sudo().password_history_ids[:password_history]
             if recent_passes.filtered(
                 lambda r: crypt.verify(password, r.password_crypt)
             ):
